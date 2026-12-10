@@ -1,0 +1,88 @@
+<html>
+
+<head>
+  <title>Notes</title>
+  <style type="text/css">
+    code {
+      white-space: pre;
+    }
+
+    table {
+      border: solid 1px;
+
+      th,
+      td {
+        border: solid 1px;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Width ~ clientWidth ~ BoundingClientRect</h1>
+  <table>
+    <tr>
+      <th><code>canvas.getBoundingClientRect().width</code></th>
+      <td>final rendered border-box width on screen (includes borders, sub-pixels, and CSS transforms).</td>
+    </tr>
+    <tr>
+      <th><code>canvas.clientWidth</code></th>
+      <td>layout box width in CSS pixels (includes padding, excludes borders and scrollbars, rounded to an integer).
+      </td>
+    </tr>
+    <tr>
+      <th><code>canvas.width</code></th>
+      <td>internal bitmap resolution in drawing pixels (independent until you explicitly assign it).</td>
+    </tr>
+  </table>
+
+  <h2>Arguments</h2>
+  <ul>
+    <li>
+      <p>
+        <code>canvas.width</code> can be <strong>LARGER</strong> than <code>clientWidth</code> and
+        <code>getBoundingClientRect().width</code>.
+      </p>
+      <p>
+        On a 2x Retina screen, <code>clientWidth</code> might be 1440 while <code>canvas.width</code> is 2880
+        (<code>canvas.width > clientWidth</code>). That's normal and desirable for crisp rendering.
+      </p>
+    </li>
+
+    <li>
+      <p>
+        <code>canvas.width</code> can be <strong>SMALLER</strong> than <code>clientWidth</code> and
+        <code>getBoundingClientRect().width</code>
+      </p>
+      <p>
+        If a <code>&lt;canvas&gt;</code> stretches across a 1440px screen via CSS (<code>width: 100vw</code>) and
+        <code>canvas.width</code> is left at 300, then <code>clientWidth > canvas.width</code>.
+      </p>
+    </li>
+    <li>
+      <p>
+        <code>getBoundingClientRect().width <strong>vs.</strong> clientWidth</code>
+      </p>
+      <ul>
+        <li>
+          Usually <code>getBoundingClientRect().width >= clientWidth</code> because <code>getBoundingClientRect()</code>
+          includes horizontal borders and keeps sub-pixel decimals (like 1440.5), whereas <code>clientWidth</code>
+          excludes borders and rounds to an integer.
+        </li>
+        <li>
+          Even there, if a CSS <code>transform: scale(0.5)</code> is applied to the canvas,
+          <code>getBoundingClientRect().width</code> shrinks visually while <code>clientWidth</code> stays based on
+          unscaled layout size - so <code>clientWidth</code> can actually be larger than
+          <code>getBoundingClientRect().width</code>.
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+
+
+
+</body>
+
+</html>
